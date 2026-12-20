@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}Page not found{% endblock %}
+{% block content %}
+<section class="not-found">
+  <h1>That page isn’t here.</h1>
+  <p>Return to the energy overview or choose a destination from the navigation.</p>
+  <a class="button button-primary" href="{{ url_for('index') }}">Back to overview</a>
+</section>
+{% endblock %}

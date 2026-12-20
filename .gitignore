@@ -1,0 +1,16 @@
+.venv/
+.venv-1/
+.venv-2/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ipynb_checkpoints/
+.kilo/
+
+pca_models.joblib
+*.joblib
+!model.joblib
+
+*.joblib
+
+*.joblib

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block title %}Energy overview{% endblock %}
+{% block content %}
+<section class="welcome-layout">
+  <div class="welcome-copy">
+    <h1>Energy signals,<br>in context.</h1>
+    <p class="lead">Explore 35,040 steel-industry readings from 2018, then estimate energy use from an operating snapshot. Historical patterns and scenario predictions share one clear view.</p>
+    <div class="action-row">
+      <a class="button button-primary" href="{{ url_for('dashboard') }}">Explore the dashboard</a>
+      <a class="text-link" href="{{ url_for('predict') }}">Estimate energy use</a>
+    </div>
+  </div>
+  <aside class="dataset-panel" aria-label="Dataset summary">
+    <div class="panel-heading">
+      <span class="status-dot" aria-hidden="true"></span>
+      <h2>Dataset in view</h2>
+    </div>
+    <dl class="dataset-facts">
+      <div><dt>Readings</dt><dd>{{ "{:,}".format(metrics.dataset.rows) }}</dd></div>
+      <div><dt>Period</dt><dd>Jan–Dec 2018</dd></div>
+      <div><dt>Prediction target</dt><dd>Usage_kWh</dd></div>
+      <div><dt>Baseline</dt><dd>{{ metadata.best_model }}</dd></div>
+    </dl>
+    <p class="panel-note">CO₂ emissions are excluded from model inputs because they are derived from energy consumption.</p>
+  </aside>
+</section>
+
+<section class="workflow-section" aria-labelledby="workflow-title">
+  <div class="section-heading">
+    <div>
+      <h2 id="workflow-title">Two ways to read the signal</h2>
+      <p>Move from observed patterns to a what-if estimate without changing context.</p>
+    </div>
+  </div>
+  <div class="workflow-list">
+    <article class="workflow-item">
+      <div>
+        <h3>Understand the baseline</h3>
+        <p>Compare hourly demand, load categories, feature relationships, and the PCA tradeoff on held-out data.</p>
+      </div>
+      <a class="arrow-link" href="{{ url_for('dashboard') }}">Open dashboard</a>
+    </article>
+    <article class="workflow-item">
+      <div>
+        <h3>Estimate a scenario</h3>
+        <p>Enter timestamp, reactive power, power factors, and load type to estimate Usage_kWh.</p>
+      </div>
+      <a class="arrow-link" href="{{ url_for('predict') }}">Open prediction</a>
+    </article>
+  </div>
+</section>
+
+<section class="model-strip" aria-label="Selected model test performance">
+  <div>
+    <p class="strip-label">Selected using 5-fold cross-validation</p>
+    <h2>{{ metrics.best_baseline.name }}</h2>
+  </div>
+  <div class="strip-metric">
+    <span>Test RMSE</span>
+    <strong>{{ "%.2f"|format(metrics.best_baseline.test.rmse) }} <small>kWh</small></strong>
+  </div>
+  <div class="strip-metric">
+    <span>Test R-squared</span>
+    <strong>{{ "%.3f"|format(metrics.best_baseline.test.r2) }}</strong>
+  </div>
+</section>
+{% endblock %}

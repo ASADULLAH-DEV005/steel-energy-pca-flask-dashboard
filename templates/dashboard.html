@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<section class="page-intro">
+  <div>
+    <h1>Where the energy goes</h1>
+    <p class="lead">A descriptive view of 35,040 observations from January through December 2018. Averages show patterns in this dataset, not a forecast of future plant demand.</p>
+  </div>
+  <a class="button button-secondary" href="{{ url_for('predict') }}">Try a prediction</a>
+</section>
+
+<section class="metric-row" aria-label="Held-out model performance">
+  <div class="metric-cell">
+    <span>Selected baseline</span>
+    <strong>{{ metrics.best_baseline.name }}</strong>
+  </div>
+  <div class="metric-cell">
+    <span>Test RMSE</span>
+    <strong>{{ "%.2f"|format(metrics.best_baseline.test.rmse) }} <small>kWh</small></strong>
+  </div>
+  <div class="metric-cell">
+    <span>Test R-squared</span>
+    <strong>{{ "%.3f"|format(metrics.best_baseline.test.r2) }}</strong>
+  </div>
+  <div class="metric-cell">
+    <span>5-fold CV RMSE</span>
+    <strong>{{ "%.2f"|format(metrics.best_baseline.cv_mean_rmse) }} <small>kWh</small></strong>
+  </div>
+</section>
+
+<section class="chart-section" aria-labelledby="observations-title">
+  <div class="section-heading">
+    <div>
+      <h2 id="observations-title">Observed consumption</h2>
+      <p>Charts are generated from the source dataset; select a report for the full evaluation.</p>
+    </div>
+  </div>
+  <div class="chart-grid">
+    {% for chart in charts %}
+    <figure class="chart-panel">
+      <figcaption>
+        <h3>{{ chart.title }}</h3>
+        <p>{{ chart.caption }}</p>
+      </figcaption>
+      <img src="{{ url_for('static', filename=chart.src) }}" alt="{{ chart.alt }}" loading="lazy">
+    </figure>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="chart-section pca-section" aria-labelledby="pca-title">
+  <div class="section-heading">
+    <div>
+      <h2 id="pca-title">What compression keeps</h2>
+      <p>Scaler and PCA were fit on the training partition only. The dashed line marks 95% cumulative variance.</p>
+    </div>
+    <a class="text-link" href="{{ url_for('report', filename='dimensionality_reduction_report.md') }}">Read the PCA report</a>
+  </div>
+  <div class="chart-grid">
+    {% for chart in pca_charts %}
+    <figure class="chart-panel">
+      <figcaption><h3>{{ chart.title }}</h3></figcaption>
+      <img src="{{ url_for('static', filename=chart.src) }}" alt="{{ chart.alt }}" loading="lazy">
+    </figure>
+    {% endfor %}
+  </div>
+  <p class="chart-footnote">For category features, the loading heatmap shows the mean signed loading across their one-hot encoded levels.</p>
+</section>
+
+<section class="report-links" aria-label="Project reports">
+  <h2>Model notes</h2>
+  <a href="{{ url_for('report', filename='final_report.md') }}">Final report draft</a>
+  <a href="{{ url_for('report', filename='dimensionality_reduction_report.md') }}">Dimensionality reduction report</a>
+</section>
+{% endblock %}

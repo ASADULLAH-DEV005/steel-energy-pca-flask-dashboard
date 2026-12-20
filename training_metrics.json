@@ -1,0 +1,136 @@
+{
+  "dataset": {
+    "source": "UCI Machine Learning Repository, dataset 851",
+    "rows": 35040,
+    "date_start": "2018-01-01 00:00:00",
+    "date_end": "2018-12-31 23:45:00"
+  },
+  "target": "Usage_kWh",
+  "best_baseline": {
+    "name": "Random Forest Regressor",
+    "cv_mean_rmse": 0.9586678487938768,
+    "test": {
+      "mae": 0.26103749279710975,
+      "rmse": 0.7693711156749735,
+      "r2": 0.9994792642900113,
+      "inference_ms_per_row": 0.2941744863013722
+    }
+  },
+  "baselines": {
+    "Linear Regression": {
+      "cv_mean_rmse": 7.89491151891866,
+      "cv_std_rmse": 0.11364656489535607,
+      "test": {
+        "mae": 5.62150545825697,
+        "rmse": 8.01262816063215,
+        "r2": 0.9435198835234118,
+        "inference_ms_per_row": 0.24215453767123252
+      }
+    },
+    "Ridge Regression": {
+      "cv_mean_rmse": 7.894642207324201,
+      "cv_std_rmse": 0.11317105367190822,
+      "test": {
+        "mae": 5.61722989278194,
+        "rmse": 8.01287058283408,
+        "r2": 0.9435164658579334,
+        "inference_ms_per_row": 0.2928899257990854
+      }
+    },
+    "Decision Tree Regressor": {
+      "cv_mean_rmse": 1.4545110602148352,
+      "cv_std_rmse": 0.13432785349895496,
+      "test": {
+        "mae": 0.5055850456621005,
+        "rmse": 1.2188788569042535,
+        "r2": 0.9986930267679248,
+        "inference_ms_per_row": 0.27894259417808287
+      }
+    },
+    "Random Forest Regressor": {
+      "cv_mean_rmse": 0.9586678487938768,
+      "cv_std_rmse": 0.08720363781867439,
+      "test": {
+        "mae": 0.26103749279710975,
+        "rmse": 0.7693711156749735,
+        "r2": 0.9994792642900113,
+        "inference_ms_per_row": 0.2941744863013722
+      }
+    }
+  },
+  "model_comparison": {
+    "Best baseline": {
+      "mae": 0.2610374927971097,
+      "rmse": 0.7693711156749735,
+      "r2": 0.9994792642900113,
+      "inference_ms_per_row": 0.21850946061643303,
+      "feature_count": 21
+    },
+    "PCA (3 components)": {
+      "mae": 5.218845605031305,
+      "rmse": 10.630587379088986,
+      "r2": 0.9005831201988719,
+      "inference_ms_per_row": 0.1370141695205493,
+      "feature_count": 3
+    },
+    "PCA (95% variance)": {
+      "mae": 1.9875288925973928,
+      "rmse": 4.370100969038551,
+      "r2": 0.9831992546952741,
+      "inference_ms_per_row": 0.16678594463471605,
+      "feature_count": 11
+    }
+  },
+  "feature_count": 21,
+  "pca": {
+    "components_95": 11,
+    "explained_variance_ratio": [
+      0.24040328431460695,
+      0.20959791881474785,
+      0.09193727307599744,
+      0.05984404925801182,
+      0.05573596827934616,
+      0.05565007172333281,
+      0.05555213832052266,
+      0.05546545378395723,
+      0.051755388027864585,
+      0.04777403645280694,
+      0.03638147668139207,
+      0.023231211943824895,
+      0.014119488004659802,
+      0.002186263015530655,
+      0.00032715447621889723,
+      3.882382717927823e-05,
+      4.986850561388986e-31,
+      5.628528832636306e-32,
+      2.5338343074620184e-32,
+      7.938655148801226e-33,
+      2.373578527242017e-34
+    ],
+    "transformed_feature_count": 21
+  },
+  "feature_encoding": {
+    "numeric": [
+      "Lagging_Current_Reactive.Power_kVarh",
+      "Leading_Current_Reactive_Power_kVarh",
+      "Lagging_Current_Power_Factor",
+      "Leading_Current_Power_Factor",
+      "NSM",
+      "hour",
+      "month",
+      "is_weekend",
+      "Power_Factor_Ratio"
+    ],
+    "categorical": [
+      "Day_of_week",
+      "WeekStatus",
+      "Load_Type"
+    ],
+    "method": "StandardScaler for numeric features; one-hot encoding for categories",
+    "dropped": [
+      "date (raw)",
+      "CO2(tCO2) (target leakage)",
+      "source NSM (derived from date)"
+    ]
+  }
+}

@@ -1,0 +1,92 @@
+{% extends "base.html" %}
+{% block title %}Prediction{% endblock %}
+{% block content %}
+<section class="page-intro prediction-intro">
+  <div>
+    <h1>Estimate energy use</h1>
+    <p class="lead">Target: Usage_kWh. Describe an operating snapshot; the fitted pipeline derives calendar features and the power-factor ratio before estimating consumption.</p>
+  </div>
+  <div class="model-context">
+    <span>Current model</span>
+    <strong>{{ metadata.best_model }}</strong>
+    <span>Test RMSE {{ "%.2f"|format(metadata.test_rmse) }} kWh</span>
+  </div>
+</section>
+
+<div class="prediction-layout">
+  <form class="prediction-form" method="post" action="{{ url_for('predict') }}" data-prediction-form>
+    <div class="form-section">
+      <h2>Operating context</h2>
+      <div class="field-grid">
+        <div class="field field-wide">
+          <label for="date">Observation date and time</label>
+          <input id="date" name="date" type="datetime-local" value="{{ form_values.date }}" required>
+          <small>Hour, month, day of week, weekday/weekend, and seconds since midnight are derived from this value.</small>
+        </div>
+        <div class="field field-wide">
+          <label for="Load_Type">Load type</label>
+          <select id="Load_Type" name="Load_Type" required>
+            <option value="">Choose a load type</option>
+            {% for load_type in metadata.load_types %}
+            <option value="{{ load_type }}" {% if form_values.get('Load_Type') == load_type %}selected{% endif %}>{{ load_type|replace('_', ' ') }}</option>
+            {% endfor %}
+          </select>
+          <small>Categories are one-hot encoded; they are not treated as an ordered scale.</small>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-section">
+      <h2>Reactive power and power factor</h2>
+      <div class="field-grid">
+        <div class="field">
+          <label for="Lagging_Current_Reactive.Power_kVarh">Lagging reactive power <span>(kVarh)</span></label>
+          <input id="Lagging_Current_Reactive.Power_kVarh" name="Lagging_Current_Reactive.Power_kVarh" type="number" min="0" step="any" inputmode="decimal" value="{{ form_values['Lagging_Current_Reactive.Power_kVarh'] }}" required>
+          <small>Non-negative meter reading.</small>
+        </div>
+        <div class="field">
+          <label for="Leading_Current_Reactive_Power_kVarh">Leading reactive power <span>(kVarh)</span></label>
+          <input id="Leading_Current_Reactive_Power_kVarh" name="Leading_Current_Reactive_Power_kVarh" type="number" min="0" step="any" inputmode="decimal" value="{{ form_values['Leading_Current_Reactive_Power_kVarh'] }}" required>
+          <small>Non-negative meter reading.</small>
+        </div>
+        <div class="field">
+          <label for="Lagging_Current_Power_Factor">Lagging power factor <span>(0–100)</span></label>
+          <input id="Lagging_Current_Power_Factor" name="Lagging_Current_Power_Factor" type="number" min="0" max="100" step="any" inputmode="decimal" value="{{ form_values['Lagging_Current_Power_Factor'] }}" required>
+          <small>Enter the dataset's power-factor scale.</small>
+        </div>
+        <div class="field">
+          <label for="Leading_Current_Power_Factor">Leading power factor <span>(0–100)</span></label>
+          <input id="Leading_Current_Power_Factor" name="Leading_Current_Power_Factor" type="number" min="0" max="100" step="any" inputmode="decimal" value="{{ form_values['Leading_Current_Power_Factor'] }}" required>
+          <small>Ratio is calculated as leading ÷ lagging; a zero denominator is imputed.</small>
+        </div>
+      </div>
+    </div>
+
+    {% if error %}
+    <p class="form-message form-error" role="alert">{{ error }}</p>
+    {% endif %}
+    <div class="submit-row">
+      <button class="button button-primary" type="submit" data-submit-button>
+        <span data-button-label>Estimate Usage_kWh</span>
+      </button>
+      <p data-form-status aria-live="polite"></p>
+    </div>
+  </form>
+
+  <aside class="result-panel" aria-live="polite" aria-atomic="true">
+    {% if prediction is not none %}
+    <p class="result-label">Estimated energy use</p>
+    <p class="result-value">{{ "%.2f"|format(prediction) }} <span>kWh</span></p>
+    <p class="result-note">Model estimate for the submitted conditions. This is not a measured value or operating recommendation.</p>
+    {% else %}
+    <p class="result-label">Prediction output</p>
+    <h2>Your estimate will appear here</h2>
+    <p class="result-note">Enter the timestamp and meter readings to run the selected model.</p>
+    {% endif %}
+    <div class="result-divider"></div>
+    <p class="result-label">How inputs are prepared</p>
+    <p class="result-detail">Calendar fields are derived from the timestamp. Power-factor ratio, missing-value handling, category encoding, and scaling are applied by the saved pipeline.</p>
+    <p class="result-detail">This model is trained on 2018 public data. Validate against current plant readings before operational use.</p>
+  </aside>
+</div>
+{% endblock %}

@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#f3f6f7">
+    <meta name="description" content="Explore steel-industry energy patterns and estimate Usage_kWh with a trained machine-learning pipeline.">
+    <title>{% block title %}Steel Energy{% endblock %} · Steel Energy</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header">
+      <div class="header-inner">
+        <a class="brand" href="{{ url_for('index') }}" aria-label="Steel Energy home">
+          <span class="brand-mark" aria-hidden="true">SE</span>
+          <span>Steel <span class="brand-divider">/</span> Energy</span>
+        </a>
+        <nav class="primary-nav" aria-label="Main navigation">
+          <a href="{{ url_for('dashboard') }}" {% if request.endpoint == 'dashboard' %}aria-current="page"{% endif %}>Dashboard</a>
+          <a href="{{ url_for('predict') }}" {% if request.endpoint == 'predict' %}aria-current="page"{% endif %}>Prediction</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="page-shell">
+      {% block content %}{% endblock %}
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <p>Steel energy use · UCI Machine Learning Repository, dataset 851</p>
+        <p>Exploratory estimates only — not a control-system setpoint.</p>
+      </div>
+    </footer>
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  </body>
+</html>

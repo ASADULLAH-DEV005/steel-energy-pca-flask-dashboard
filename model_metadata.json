@@ -1,0 +1,19 @@
+{
+  "load_types": [
+    "Light_Load",
+    "Maximum_Load",
+    "Medium_Load"
+  ],
+  "form_defaults": {
+    "Lagging_Current_Reactive.Power_kVarh": 5.0,
+    "Leading_Current_Reactive_Power_kVarh": 0.0,
+    "Lagging_Current_Power_Factor": 87.96,
+    "Leading_Current_Power_Factor": 100.0,
+    "date": "2018-06-30T12:00",
+    "Load_Type": "Light_Load"
+  },
+  "feature_count": 21,
+  "best_model": "Random Forest Regressor",
+  "test_rmse": 0.7693711156749735,
+  "test_r2": 0.9994792642900113
+}
